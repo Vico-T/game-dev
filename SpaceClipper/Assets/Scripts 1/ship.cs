@@ -10,6 +10,7 @@ public class ship : MonoBehaviour
     void Start()
     {
         shipWidth = GetComponent<SpriteRenderer>().bounds.size.x;
+        game = FindAnyObjectByType<GameManager>();
     }
 
     // Update is called once per frame
@@ -25,5 +26,9 @@ public class ship : MonoBehaviour
     private void OnMouseDown()
     {
         gameObject.SetActive(false);
+        game.AddScore(scoreAmount);
     }
+
+    private GameManager game;
+    [SerializeField] private int scoreAmount;
 }

@@ -109,6 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ship
   speedX: -3
   resetXPosition: 21
+  scoreAmount: 10
 --- !u!61 &1598715542084098887
 BoxCollider2D:
   m_ObjectHideFlags: 0
