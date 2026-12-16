@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ship
   speedX: -3
+  explosionPrefab: {fileID: 6794632005959959261, guid: 4ca3934612755054f9679e274b2c834d, type: 3}
   resetXPosition: 21
   scoreAmount: 10
 --- !u!61 &1598715542084098887

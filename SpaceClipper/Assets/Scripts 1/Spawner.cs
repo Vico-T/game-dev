@@ -8,6 +8,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private float minY;
     [SerializeField] private float maxY;
     private float timer;
+    [SerializeField] private int shipsPerWave = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +22,7 @@ public class Spawner : MonoBehaviour
         timer = timer - Time.deltaTime;
         if (timer <= 0f)
         {
-            SpawnShip();
+            SpawnWave();
             timer = spawnInterval;
         }
     }
@@ -33,5 +34,11 @@ public class Spawner : MonoBehaviour
         Vector3 position = new Vector3(transform.position.x, y, 0f);
         GameObject prefab = shipPrefabs[index];
         Instantiate(prefab, position, prefab.transform.rotation);
+    }
+    private void SpawnWave()
+    {
+        for (int i = 0; i < shipsPerWave; i++) {
+            SpawnShip();
+        }
     }
 }

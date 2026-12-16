@@ -4,6 +4,7 @@ public class ship : MonoBehaviour
 {
 
     [SerializeField] private float speedX;
+    [SerializeField] private GameObject explosionPrefab;
     float shipWidth;
     [SerializeField] private float resetXPosition;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,14 +20,20 @@ public class ship : MonoBehaviour
         transform.position = transform.position + new Vector3(speedX * Time.deltaTime, 0f, 0f); 
         if(transform.position.x + (shipWidth / 2f) < 0)
         {
-            transform.position = new Vector3(resetXPosition, transform.position.y, transform.position.z);
+            game.LoseLife();
+            Destroy(gameObject);
         }
     }
 
     private void OnMouseDown()
     {
-        gameObject.SetActive(false);
+        if(Time.timeScale == 0f)
+        {
+            return;
+        }
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         game.AddScore(scoreAmount);
+        Destroy(gameObject);
     }
 
     private GameManager game;
